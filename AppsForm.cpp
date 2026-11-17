@@ -3,6 +3,8 @@
 #include "AppsForm.h"
 #include "PrefsApp.h"
 #include "tqCDApp.h"
+#include "tqYVApp.h"
+#include "tqPCApp.h"
 
 ///////////////////////////////////////////////////////////////////////
 // About
@@ -67,7 +69,7 @@ void AppsAboutForm::RunForm(bool Splash)
 enum
 {
   ICON_APP_0,
-  ICON_APP_LAST = ICON_APP_0 + AppsForm::kMaxApps - 1, // reserve app icons
+  ICON_APP_LAST = ICON_APP_0 + AppsForm::kNumApps - 1, // reserve app icons
 
   STR_TIME, // the form title is the current time
 };
@@ -75,21 +77,26 @@ enum
 uint8_t displayedMinute = 0xFF; // detect time updates
 uint8_t AppsForm::_NumApps = 0; // number of registered apps
 // App functions for each registered app
-AppsForm::tAppActionFunc AppsForm::_pAppsAction[kMaxApps];
+AppsForm::tAppActionFunc AppsForm::_pAppsAction[kNumApps];
 
 AppsForm::AppsForm() :
   Form(FORM_NORMAL_BORDER, FORM_NORMAL_BORDER, FORM_NORMAL_SIZE, FORM_NORMAL_SIZE, false),
   _TITLE(STR_TIME),
-  _APP_ICONS{{0, 0, ICON_APP_0}, 
-             {0, 1, ICON_APP_0 + 1}}
+  _APP_ICONS{{0, 0, ICON_APP_0},
+             {0, 1, ICON_APP_0 + 1}
+#ifdef LARGE_MEM
+            ,{0, 2, ICON_APP_0 + 2}
+            ,{1, 0, ICON_APP_0 + 3}
+#endif
+            }
 {
-  for (int app = 0; app < kMaxApps; app++)
+  for (int app = 0; app < kNumApps; app++)
     _pAppsAction[app] = NULL;
 }
 
 void AppsForm::RegisterApp(tAppActionFunc appFunc)
 {
-  ASSERT(_NumApps < kMaxApps);
+  ASSERT(_NumApps < kNumApps);
   // Register app form, add to array and initialise
   _pAppsAction[_NumApps++] = appFunc;
   appFunc(eAppInit);
@@ -149,8 +156,15 @@ void AppsForm::RunForm()
   AppsForm apps;
 
   // Registered in alphabetical order:
+#ifdef LARGE_MEM
+  AppsForm::RegisterApp(TQCDAppForm::AppFunc);
+  AppsForm::RegisterApp(TQPCAppForm::AppFunc);
+  AppsForm::RegisterApp(PrefsAppForm::AppFunc);
+  AppsForm::RegisterApp(TQYVAppForm::AppFunc);
+#else
   AppsForm::RegisterApp(TQCDAppForm::AppFunc);
   AppsForm::RegisterApp(PrefsAppForm::AppFunc);
+#endif
 
   while (true)
   {
@@ -161,4 +175,3 @@ void AppsForm::RunForm()
       _pAppsAction[res - ICON_APP_0](eAppRun);
   }
 }
-

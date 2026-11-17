@@ -1,7 +1,7 @@
 #pragma once
 // The CountDown app form
-
-// If defined, shows future events with a -ve number of days (no app Prefs form)
+// If defined, shows future events with a -ve number of days.
+// Replaces Preferences form
 //#define PREF_TQCD_SHOW_NEGATIVE_COUNTS
 
 struct TQCDAppForm :Form
@@ -63,4 +63,6 @@ struct TQCDAppForm :Form
   static void* AppFunc(AppsForm::tAppAction action);
   static void RunForm();
 };
+
+extern void RunTQAboutForm(const char* pStrings_P, const uint8_t* pURLBitmap_P);
 

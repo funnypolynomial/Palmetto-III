@@ -248,6 +248,13 @@ namespace PDA
     Form::_pCurrentForm->OnSecond();
   }
 
+  void OnIdle()
+  {
+    // Pass to current form
+    ASSERT(Form::_pCurrentForm);
+    Form::_pCurrentForm->OnIdle();
+  }
+
   void Buzz()
   {
     // Make a noise, if applicable
@@ -304,6 +311,9 @@ namespace PDA
         _touching = false;
         OnStylusUp(_touchX, _touchY);
       }
+      else if (Form::_pCurrentForm)
+
+        OnIdle();	  
     }
     return _LoopExitCode;
   }

@@ -341,7 +341,6 @@ void TQCDAppForm::OnSecond()
       UpdateField(STR_SELECTOR1 + event);
     pInterval++;
   }
-  SERIALISE_ON(false);
 }
 
 void TQCDAppForm::RunForm()
@@ -415,7 +414,7 @@ void* TQCDAppForm::AppFunc(AppsForm::tAppAction action)
 // Static labels etc
 const char pAboutStaticText_P[] PROGMEM = MSTR("About Count Down") MSTR("Triquetral Software") MSTR("Count Down") MSTR("Version 1.00d") MSTR("Copyright \xA9 Mark Wilson, 1998"); // 0xA9 is (c).  I don't consider this copyright any more!
 
-struct CDAboutForm :Form
+struct CDAboutForm:Form
 {
   enum
   {
@@ -431,8 +430,10 @@ struct CDAboutForm :Form
     BMP_URL,
   };
 
-  CDAboutForm();
+  CDAboutForm(const char* pStrings_P, const uint8_t* pURLBitmap_P);
 
+  const char* _pStrings_P;
+  const uint8_t* _pURLBitmap_P;
   Title _TITLE;
   Bitmap _HAND;
   Label _TQ;
@@ -446,8 +447,10 @@ struct CDAboutForm :Form
   const uint8_t* GetBitmap_P(tResID id, uint16_t& width, uint16_t& height) override;
 };
 
-CDAboutForm::CDAboutForm() :
+CDAboutForm::CDAboutForm(const char* pStrings_P, const uint8_t* pURLBitmap_P) :
   Form(FORM_MODAL_BORDER, FORM_MODAL_BORDER, FORM_MODAL_SIZE, FORM_MODAL_SIZE, true),
+  _pStrings_P(pStrings_P),
+  _pURLBitmap_P(pURLBitmap_P),
   _TITLE(STR_ABOUT_COUNTDOWN),
   _HAND(5, 20, BMP_LOGO, USABLE),
   _TQ(PREVLEFT(5) + 43, 20, STR_TRIQUETRAL, USABLE, 1),
@@ -463,7 +466,7 @@ const char* CDAboutForm::GetText(tResID id, bool& progmem)
 {
   // Everything is static, just go to the MSTR
   progmem = true;
-  return Text::MSTR_StrN(pAboutStaticText_P, id);
+  return Text::MSTR_StrN(_pStrings_P, id);
 }
 
 const uint8_t* CDAboutForm::GetBitmap_P(tResID id, uint16_t& width, uint16_t& height)
@@ -479,7 +482,7 @@ const uint8_t* CDAboutForm::GetBitmap_P(tResID id, uint16_t& width, uint16_t& he
   {
     width = 112;
     height = 8;
-    return tqCDGraphicsData::pURLImage_P;
+    return _pURLBitmap_P;
   }
   return NULL;
 }
@@ -615,7 +618,13 @@ void CDDetailsForm::OnSecond()
 void RunAboutForm()
 {
   // Show the CountDown About form
-  CDAboutForm about;
+  RunTQAboutForm(pAboutStaticText_P, tqCDGraphicsData::pURLImage_P);
+}
+
+void RunTQAboutForm(const char* pStrings_P, const uint8_t* pBitmap_P)
+{
+  // Show the Triquetral About form using the given strings
+  CDAboutForm about(pStrings_P, pBitmap_P);
   PDA::FormLoop(&about);
 }
 

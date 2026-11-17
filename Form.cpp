@@ -60,6 +60,11 @@ void Form::OnSecond()
   // nothing by default
 }
 
+void Form::OnIdle()
+{
+  // nothing by default
+}
+
 void Form::OnControlPressed(Control* pCtrl, uint8_t element)
 {
   // Default handling of a control being pressed (Stylus up after a down on it)

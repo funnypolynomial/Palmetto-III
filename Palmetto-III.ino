@@ -120,6 +120,16 @@
 //
 // === Author
 // Mark Wilson October 2026
+//
+// === UPDATE: November 2026
+// I've recreated another two apps from my past.
+//  * YearView (~2001) shows the current year as a single page with tiny graphics representing the current, future and past days.
+//    I believe my intent was a UI to add special days like birthdays, which would be highlighted in the view.
+//    For this recreation they're just hard-coded, see PREF_TQYV_EVENTS_DATE_MONTH.
+//  * PongClock (~2010) is just your classic "Pong" clock, with animated ball and paddles, and the time as the score.
+//    I had the original running permanently in a frame but I think it was destroyed in the 2011 Christchurch earthquake. 
+//    See my Flickr album: https://flic.kr/s/aHsjqQqtp2
+//  These apps are enabled on a Mega only.
 
 void setup() 
 {

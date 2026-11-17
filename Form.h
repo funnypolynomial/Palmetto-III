@@ -72,8 +72,10 @@ struct Form
   virtual void OnDraw();
   // Called when an Icon is clicked
   virtual void OnIcon(uint8_t icon);
-  // Called the the RTC second rolls over
+  // Called when the RTC second rolls over
   virtual void OnSecond();
+  // Called when idle (no stylus activity)
+  virtual void OnIdle();
   // Called when a control (pCtrl) is pressed (Stylus up). element is as provided by the hit test
   virtual void OnControlPressed(Control* pCtrl, uint8_t element);
   // Called when the highlight status of the control changes. hit is true if highlighted (Stylus is over control and down)

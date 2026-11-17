@@ -67,7 +67,6 @@ bool ClickableControl::HitTest(uint16_t testX, uint16_t testY, uint8_t& element)
 }
 
 // ------- Title --------
-const uint16_t kTitleHeight = 15;
 Title::Title(tResID resID) :
   Control(0, 0,
     Form::_pCurrentForm->_w_PDA, kTitleHeight,
@@ -80,12 +79,13 @@ void Title::Draw(tDrawMode, uint8_t)
   // Draw the titlebar
   const uint16_t kLine = 2;
   const uint16_t kText = 3;
+  if (!Form::LoadText(_ResID))
+    return;
   if (Form::_pCurrentForm->_modal)
   {
     // Title is centred
     Graphics::FillRect(Form::CtrlX_LCD(_x), Form::CtrlY_LCD(_y), PDA2LCD(_w), PDA2LCD(kTitleHeight - 1 - FORM_MODAL_BORDER), SCREEN_FG_COLOUR, SCREEN_BG_COLOUR);
-    if (Form::LoadText(_ResID))
-      Text::Draw((tFontID)_Font, Form::CtrlX_LCD(_x) + (Form::Width_LCD() - Text::StringWidth((tFontID)_Font, Form::_pTextBuffer))/2, Form::CtrlY_LCD(_y) + PDA2LCD(kText - FORM_MODAL_BORDER), Form::_pTextBuffer, SCREEN_BG_COLOUR, SCREEN_FG_COLOUR);
+    Text::Draw((tFontID)_Font, Form::CtrlX_LCD(_x) + (Form::Width_LCD() - Text::StringWidth((tFontID)_Font, Form::_pTextBuffer))/2, Form::CtrlY_LCD(_y) + PDA2LCD(kText - FORM_MODAL_BORDER), Form::_pTextBuffer, SCREEN_BG_COLOUR, SCREEN_FG_COLOUR);
   }
   else
   {
@@ -93,8 +93,7 @@ void Title::Draw(tDrawMode, uint8_t)
     uint16_t x = kText;
     Graphics::FillRect(Form::CtrlX_LCD(_x), Form::CtrlY_LCD(_y), PDA2LCD(kText), PDA2LCD(kTitleHeight - kLine), SCREEN_FG_COLOUR); // left end
     Graphics::FillRect(Form::CtrlX_LCD(_x), Form::CtrlY_LCD(_y + kTitleHeight - kLine), Form::Width_LCD(), PDA2LCD(kLine), SCREEN_FG_COLOUR); // hz line
-    if (Form::LoadText(_ResID))
-      x = Text::Draw((tFontID)_Font, Form::CtrlX_LCD(_x + kText), Form::CtrlY_LCD(_y + kText), Form::_pTextBuffer, SCREEN_BG_COLOUR, SCREEN_FG_COLOUR);
+    x = Text::Draw((tFontID)_Font, Form::CtrlX_LCD(_x + kText), Form::CtrlY_LCD(_y + kText), Form::_pTextBuffer, SCREEN_BG_COLOUR, SCREEN_FG_COLOUR);
     Graphics::FillRect(x, Form::CtrlY_LCD(_y), PDA2LCD(kText - 1), PDA2LCD(kTitleHeight - kLine), SCREEN_FG_COLOUR); // rt end
     Graphics::FillRect(Form::CtrlX_LCD(_x + kText), Form::CtrlY_LCD(_y), x - Form::CtrlX_LCD(_x + kText), PDA2LCD(kText), SCREEN_FG_COLOUR); // above text
     x += PDA2LCD(kText - 1);
@@ -120,7 +119,7 @@ Field::Field(uint8_t x, uint8_t y, uint8_t w, uint8_t h, tResID resID, uint8_t f
 
 void Field::Draw(tDrawMode mode, uint8_t element)
 {
-  // Draw the field, text on a dotted line if element = 0
+  // Draw the field, text on  a dotted line if element = 0
   // If element = 1 or 2, draw just the "cursor" on/off. 
   // Cursor is always at the end of the text
   if (Form::LoadText(_ResID))
@@ -271,7 +270,7 @@ void PushButton::UpdateGroup(Control* pBtn, tResID first, tResID last, bool set)
 
 // -------- AppIcon --------
 AppIcon::AppIcon(uint8_t row, uint8_t col, tResID resID) :
-  ClickableControl(col* kWidth, kTitleHeight + 2 + row*kHeight, kWidth, kHeight, resID, 0, StandardFont)
+  ClickableControl(col* kWidth, Title::kTitleHeight + 2 + row*kHeight, kWidth, kHeight, resID, 0, StandardFont)
 {
 }
 

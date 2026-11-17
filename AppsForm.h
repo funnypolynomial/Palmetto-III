@@ -20,12 +20,15 @@ struct AppsForm:Form
 
   void OnIcon(uint8_t icon) override;
   void OnSecond() override;
-
-  static const int kMaxApps = 2; // Total apps
+#ifdef LARGE_MEM
+  static const int kNumApps = 4; // Total apps
+#else
+  static const int kNumApps = 2; // Total apps
+#endif
   Title _TITLE;
-  AppIcon  _APP_ICONS[kMaxApps];
+  AppIcon  _APP_ICONS[kNumApps];
   static uint8_t _NumApps;
-  static tAppActionFunc _pAppsAction[kMaxApps];
+  static tAppActionFunc _pAppsAction[kNumApps];
   const char* GetText(tResID id, bool& progmem) override;
   const uint8_t* GetBitmap_P(tResID id, uint16_t& width, uint16_t& height) override;
 

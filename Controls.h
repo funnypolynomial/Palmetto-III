@@ -58,6 +58,7 @@ struct ClickableControl:Control
 // Title-bar control
 struct Title:Control
 {
+  static const uint16_t kTitleHeight = 15;	
   Title(tResID resID);
   void Draw(tDrawMode mode = eNormal, uint8_t element = 0) override;
 };

@@ -29,6 +29,8 @@ namespace PDA
   void OnStylusMove(uint16_t x_LCD, uint16_t y_LCD);
   // Called when the RTC second rolls over
   void OnSecond();
+  // Called when idle (no stylus activity)
+  void OnIdle();  
   // Called to optionally (See PREF_AUDIBLE_TOUCH) make a sound on stylus down
   void Buzz();
 
@@ -44,7 +46,7 @@ namespace PDA
 #define DBG(_x) { Serial.print(#_x);Serial.print(":");Serial.println(_x); }
 
 #if defined(__AVR_ATmega1280__) || defined(__AVR_ATmega2560__)
-#define LARGE_RAM
+#define LARGE_MEM
 #else
-#undef LARGE_RAM
+#undef LARGE_MEM
 #endif

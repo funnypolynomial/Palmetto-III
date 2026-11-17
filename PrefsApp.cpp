@@ -262,7 +262,7 @@ bool RunDateForm(uint16_t& Year, uint8_t& Month, uint8_t& Date, bool SetCurrent)
 // Digitizer
 // Special case, full-screen, not a real form
 // Don't show arrows, redundant, the form is different anyway, and it saves ~100 bytes program space
-#ifdef LARGE_RAM 
+#ifdef LARGE_MEM 
 #define SHOW_ARROWS
 #else
 #undef SHOW_ARROWS

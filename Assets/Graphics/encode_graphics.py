@@ -169,3 +169,33 @@ sourceFile.write("// (created from \"" + image.filename + "\")\n")
 EncodeImage("BotRightArrow")
 
 CloseFiles()
+
+# tqYV --------------------------------
+OpenFiles("tqYVGraphicsData")
+
+# Icon
+image = Image.open("tqyv.png")
+sourceFile.write("// (created from \"" + image.filename + "\")\n")
+EncodeImage("TQYV")
+
+# Tiles
+image = Image.open("tqyvtiles.png")
+sourceFile.write("// (created from \"" + image.filename + "\")\n")
+EncodeImage("Tiles")
+
+CloseFiles()
+
+# tqPC --------------------------------
+OpenFiles("tqPCGraphicsData")
+
+# Icon
+image = Image.open("tqpc.png")
+sourceFile.write("// (created from \"" + image.filename + "\")\n")
+EncodeImage("TQPC")
+
+# Tiles
+image = Image.open("tqpcdigits.png")
+sourceFile.write("// (created from \"" + image.filename + "\")\n")
+EncodeImage("Digits")
+
+CloseFiles()
