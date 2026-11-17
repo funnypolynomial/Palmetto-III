@@ -60,3 +60,17 @@ There is more detail in a bulk comment at the top of Palmetto-III.ino and additi
 
 Hackaday project [here](https://hackaday.io/project/207132-palmetto-iii)
 
+**UPDATE** November 2026  
+I've recreated another two apps from my past, PongClock and YearView.
+<img width="1824" height="1368" alt="image" src="https://github.com/user-attachments/assets/1df9d2d8-5ebf-4284-885d-5b8d49c74ed4" />
+Note that these are only enabled on a **Mega**.
+
+YearView (~2001) shows the current year as a single page with tiny graphics representing the current, future and past days.
+I believe my intent was a UI to add special days like birthdays, which would be highlighted in the view.
+For this recreation they're just hard-coded, see `PREF_TQYV_EVENTS_DATE_MONTH`.
+<img width="1824" height="1368" alt="image" src="https://github.com/user-attachments/assets/b7170b5f-bb00-4aa8-9294-a81d311cefd9" />
+
+PongClock (~2010) is just your classic "Pong" clock, with animated ball and paddles, and the time as the score.
+I had the original running permanently in a frame but I think it was destroyed in the 2011 Christchurch earthquake. 
+See my [Flickr album](https://flic.kr/s/aHsjqQqtp2).
+<img width="1824" height="1368" alt="image" src="https://github.com/user-attachments/assets/1881e4cc-a0c6-4d45-a851-0d09af59046e" />
