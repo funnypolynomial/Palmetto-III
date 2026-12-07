@@ -3,7 +3,13 @@
 // No splash etc
 //#define DEBUG
 
-// If defined, the screen is drawn black and white (and 1-byte colour), for faster rendering.
+// If defined, the LCD is driven with direct register access. 
+// *Otherwise* via a libraries (MCUFRIEND_kbv & ResistiveTouchScreen).
+// Register access is FASTER and applicable to Uno and Mega.
+// The library is slower (see the timing tables in the .ino) and only applicable on a Mega (where there's room)
+#define LCD_DIRECT
+
+// If defined, the screen is drawn black and white (and 1-byte colour), for FASTER rendering.
 // Otherwise "realistic" colours are used.
 //#define PDA_MONOCHROME
 

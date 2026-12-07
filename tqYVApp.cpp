@@ -85,7 +85,6 @@ enum tTiles
   InvalidDay, PastDay, FutureEvent, PastEvent, Today, TodayEvent, FutureDay
 };
 
-// todo "abcegloprtuv"
 // We just use the first letter of the month         Jan      Feb      Mar      Apr      May      Jun      Jul      Aug      Sep      Oct      Nov      Dec
 const uint8_t pMonthLetterTiles_P[] PROGMEM = {LetterJ, LetterF, LetterM, LetterA, LetterM, LetterJ, LetterJ, LetterA, LetterS, LetterO, LetterN, LetterD};
 

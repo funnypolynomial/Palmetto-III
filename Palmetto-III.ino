@@ -1,8 +1,14 @@
 #include <Arduino.h>
-// Libraries:
-#include <SoftwareI2C.h>
+#include "Prefs.h"
 
-#include "LCD_Direct.h"
+// Libraries:
+#ifndef LCD_DIRECT
+// (optional, these two not used by default)
+#include <MCUFRIEND_kbv.h>        // https://github.com/prenticedavid/mcufriend_kbv (compiles with warnings)
+#include <ResistiveTouchScreen.h> // https://github.com/Stutchbury/ResistiveTouchScreen
+#endif
+#include <SoftwareI2C.h>          // (compiles with warnings)
+
 #include "RTC.h"
 #include "PDA.h"
 #include "AppsForm.h"
@@ -121,7 +127,7 @@
 // === Author
 // Mark Wilson October 2026
 //
-// === UPDATE: November 2026
+// === UPDATE #1: November 2026
 // I've recreated another two apps from my past.
 //  * YearView (~2001) shows the current year as a single page with tiny graphics representing the current, future and past days.
 //    I believe my intent was a UI to add special days like birthdays, which would be highlighted in the view.
@@ -130,6 +136,45 @@
 //    I had the original running permanently in a frame but I think it was destroyed in the 2011 Christchurch earthquake. 
 //    See my Flickr album: https://flic.kr/s/aHsjqQqtp2
 //  These apps are enabled on a Mega only.
+//
+// === UPDATE #2: December 2026
+// The sketch can optionally run using libraries for the LCD (and touch).
+// The default is LCD_DIRECT, which uses registers so is fast but not very portable (see LCD_Direct.h/ILI948x.h).
+// Undefining that switches to using MCUFRIEND_kbv and ResistiveTouchScreen instead.
+// The LCD library requires buffers of colour, this is about 3x slower than direct code-generated colour.
+// *However*, defining LCD_LIB_DATA_CMD_BYPASS claws some of this speed back by bypassing the buffered logic.
+// See LCD_Library.*
+// This is only an option on a Mega.
+//
+// I'm a little obsessed with snappy graphics. 
+// Here are some representative timings for Form::OnDraw() in different scenarios. 
+// Times in ms. 
+// On a Mega.
+//                                        Direct LCD access
+//                                           LCD_DIRECT
+//                        +-------------+-----------------+---------------------+
+//                        | colour [1]  | PDA_MONOCHROME  | !LCD_TRANSFORM [2]  |
+//                        +-------------+-----------------+---------------------+
+// Apps Form (4 icons)    |  735        | 151             | 1722                |
+// CountDown (no events)  |  856        | 232             | 1903                |
+// Event 1 (with kbd)     |  793        | 215             | 1759                |
+//                        +-------------+-----------------+---------------------+
+// [1]: the sketch default (direct, colour, transform)
+// [2]: LCD_TRANSFORM and PDA_MONOCHROME *not* defined 
+//
+//                                        Library LCD access
+//                                           !LCD_DIRECT
+//                        +-------------------------------+-------------------------------+
+//                        |   LCD_LIB_DATA_CMD_BYPASS     |                               |
+//                        +-------------+-----------------|                               |
+//                        | colour [1]  | PDA_MONOCHROME  | !LCD_LIB_DATA_CMD_BYPASS [2]  |
+//                        +-------------+-----------------+-------------------------------+
+// Apps Form (4 icons)    |  866        | 219             | 2130                          |
+// CountDown (no events)  | 1057        | 345             | 2397                          |
+// Event 1 (with kbd)     |  980        | 319             | 2219                          |
+//                        +-------------+-----------------+-------------------------------+
+// [1]: the default if Library (colour, bypass)
+// [2]: LCD_LIB_DATA_CMD_BYPASS and PDA_MONOCHROME *not* defined 
 
 void setup() 
 {
@@ -141,6 +186,11 @@ void setup()
   SERIALISE_ON(true);
 #endif  
   LCD_INIT();
+#ifndef LCD_DIRECT
+  LCD_SET_PALETTE(0, SCREEN_FG_COLOUR);
+  LCD_SET_PALETTE(1, SCREEN_BG_COLOUR);
+  LCD_SET_PALETTE(2, INPUT_AREA_COLOUR);
+#endif  
   LCD_FILL_BYTE(LCD_BEGIN_FILL(0, 0, LCD_WIDTH, LCD_HEIGHT), 0x00);
   if (LCD_CHECK_TOUCH()) // touch at startup: reset calib
     PrefsAppForm::ResetDigitizer();

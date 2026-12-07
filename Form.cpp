@@ -39,6 +39,7 @@ void Form::Activate()
 void Form::OnDraw()
 {
   // Draw the form's frame and controls
+  //uint32_t startMS = millis();
   DrawFrame();
   Control* pCtrl = _pControlHead;
   while (pCtrl)
@@ -46,6 +47,7 @@ void Form::OnDraw()
     pCtrl->Draw(Control::eNormal);
     pCtrl = pCtrl->_pNextCtrl;
   }
+  //DBG((millis()-startMS)); // (see the timing tables in the .ino)
 }
 
 void Form::OnIcon(uint8_t icon)

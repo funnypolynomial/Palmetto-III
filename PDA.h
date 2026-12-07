@@ -5,7 +5,11 @@
 // Overall PDA logic
 
 #include "Prefs.h"
+#ifdef LCD_DIRECT
 #include "LCD_Direct.h"
+#else
+#include "LCD_Library.h"
+#endif
 #include "Graphics.h"
 #include "Text.h"
 #include "Form.h"
