@@ -60,7 +60,7 @@ There is more detail in a bulk comment at the top of Palmetto-III.ino and additi
 
 Hackaday project [here](https://hackaday.io/project/207132-palmetto-iii)
 
-**UPDATE** November 2026  
+**UPDATE** #1 November 2026  
 I've recreated another two apps from my past, PongClock and YearView.
 <img width="1824" height="1368" alt="image" src="https://github.com/user-attachments/assets/1df9d2d8-5ebf-4284-885d-5b8d49c74ed4" />
 Note that these are only enabled on a **Mega**.
@@ -74,3 +74,12 @@ PongClock (~2010) is just your classic "Pong" clock, with animated ball and padd
 I had the original running permanently in a frame but I think it was destroyed in the 2011 Christchurch earthquake. 
 See my [Flickr album](https://flic.kr/s/aHsjqQqtp2).
 <img width="1824" height="1368" alt="image" src="https://github.com/user-attachments/assets/1881e4cc-a0c6-4d45-a851-0d09af59046e" />
+
+**UPDATE** #2 December 2026  
+The sketch can optionally run using *libraries* for the LCD (and touch).
+The default is `LCD_DIRECT`, which uses registers so is fast but not very portable (see `LCD_Direct.h/ILI948x.h`).
+Undefining that switches to using `MCUFRIEND_kbv` and `ResistiveTouchScreen` instead.
+The LCD library requires buffers of colour, this is about 3x slower than direct code-generated colour.
+*However*, defining `LCD_LIB_DATA_CMD_BYPASS` claws some of this speed back by bypassing the buffered logic.
+See `LCD_Library.*`
+This is only an option on a **Mega**.
